@@ -43,24 +43,28 @@ export function NarrativeSection() {
   }, [reducedMotion])
 
   return (
-    <section id="narrative" ref={sectionRef} className="relative border-y border-[#f5f1e8]/10 bg-[#0c0d0b] px-5 py-24 md:px-8 md:py-32">
+    <section
+      id="narrative"
+      ref={sectionRef}
+      className="relative border-y border-[#f5f1e8]/10 bg-[#0c0d0b] px-5 py-24 md:flex md:h-screen md:min-h-0 md:items-center md:px-8 md:py-16"
+    >
       <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-[0.7fr_1.3fr]">
         <div>
           <p className="font-mono text-sm uppercase tracking-[0.2em] text-[#d9ff61]">Systems, not screens</p>
         </div>
         <div>
-          <h2 className="max-w-5xl text-balance text-4xl font-semibold leading-tight md:text-6xl">
+          <h2 className="max-w-5xl text-balance text-4xl font-semibold leading-tight md:text-5xl">
             {statementWords.map((word, index) => (
               <span key={`${word}-${index}`} data-narrative-line className="mr-3 inline-block">
                 {word}
               </span>
             ))}
           </h2>
-          <div data-pillar-grid className="mt-14 grid gap-4 md:grid-cols-2">
+          <div data-pillar-grid className="mt-10 grid gap-4 md:grid-cols-2">
             {narrativePillars.map((pillar, index) => (
-              <article key={pillar.label} data-pillar-card className="border border-[#f5f1e8]/12 bg-[#f5f1e8]/[0.035] p-6">
+              <article key={pillar.label} data-pillar-card className="border border-[#f5f1e8]/12 bg-[#f5f1e8]/[0.035] p-5">
                 <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#60f2d5]">0{index + 1}</p>
-                <h3 className="mt-8 text-2xl font-semibold">{pillar.label}</h3>
+                <h3 className="mt-6 text-2xl font-semibold">{pillar.label}</h3>
                 <p className="mt-4 text-sm leading-6 text-[#f5f1e8]/62">{pillar.detail}</p>
               </article>
             ))}

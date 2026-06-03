@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail } from 'lucide-react'
+import { ArrowUpRight, FileDown, Mail } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { profile, socialLinks } from '../../data/portfolio'
 import { gsap } from '../../lib/gsap'
@@ -36,7 +36,7 @@ export function ContactSection() {
     <section
       id="contact"
       ref={sectionRef}
-      className="relative overflow-hidden px-5 py-24 md:px-8 md:py-32"
+      className="relative overflow-hidden px-5 py-24 md:flex md:h-screen md:min-h-0 md:items-center md:px-8 md:py-16"
       data-cursor-zone="trail"
     >
       <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-[0.75fr_1.25fr]">
@@ -60,6 +60,16 @@ export function ContactSection() {
             >
               <Mail size={18} />
               {profile.email}
+            </a>
+            <a
+              className="inline-flex items-center gap-3 border border-[#d9ff61] px-5 py-4 text-[#d9ff61] transition hover:bg-[#d9ff61] hover:text-[#070807]"
+              href={profile.resumeHref}
+              download
+              data-cursor="link"
+              data-cursor-label="resume"
+            >
+              <FileDown size={18} />
+              Resume
             </a>
             {socialLinks.map((link) => (
               <a

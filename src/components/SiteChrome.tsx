@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail } from 'lucide-react'
+import { ArrowUpRight, FileDown, Mail } from 'lucide-react'
 import { motion, useScroll } from 'framer-motion'
 import { profile, sections } from '../data/portfolio'
 
@@ -45,17 +45,29 @@ export function SiteNav() {
             </a>
           ))}
         </div>
-        <a
-          className="inline-flex items-center gap-2 border border-[#f5f1e8]/15 px-3 py-2 text-sm text-[#f5f1e8] transition hover:border-[#60f2d5] hover:text-[#60f2d5]"
-          href={`mailto:${profile.email}`}
-          aria-label="Email Bikram"
-          data-cursor="link"
-          data-cursor-label="mail"
-        >
-          <Mail size={16} />
-          <span className="hidden sm:inline">Contact</span>
-          <ArrowUpRight size={15} />
-        </a>
+        <div className="flex items-center gap-2">
+          <a
+            className="inline-flex size-10 items-center justify-center border border-[#f5f1e8]/15 text-[#f5f1e8] transition hover:border-[#d9ff61] hover:text-[#d9ff61]"
+            href={profile.resumeHref}
+            download
+            aria-label="Download resume"
+            data-cursor="link"
+            data-cursor-label="resume"
+          >
+            <FileDown size={16} />
+          </a>
+          <a
+            className="inline-flex items-center gap-2 border border-[#f5f1e8]/15 px-3 py-2 text-sm text-[#f5f1e8] transition hover:border-[#60f2d5] hover:text-[#60f2d5]"
+            href={`mailto:${profile.email}`}
+            aria-label="Email Bikram"
+            data-cursor="link"
+            data-cursor-label="mail"
+          >
+            <Mail size={16} />
+            <span className="hidden sm:inline">Contact</span>
+            <ArrowUpRight size={15} />
+          </a>
+        </div>
       </nav>
     </header>
   )

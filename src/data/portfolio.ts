@@ -8,6 +8,8 @@ export const profile = {
   title: 'Full Stack Engineer | React | NestJS | AI Systems',
   location: 'Bhubaneswar, Odisha',
   email: 'bikramjena2024@gmail.com',
+  phone: '+91 76089 87746',
+  resumeHref: '/bikram-kumar-jena-resume.pdf',
   intro:
     'I build production healthcare platforms, AI-assisted workflows, and performance-heavy frontend systems that stay fast under real operational load.',
   statement:
@@ -19,6 +21,11 @@ export const socialLinks = [
     label: 'GitHub',
     type: 'github',
     href: 'https://github.com/vixotic',
+  },
+  {
+    label: 'Work GitHub',
+    type: 'github',
+    href: 'https://github.com/BikramJena24',
   },
   {
     label: 'LinkedIn',
@@ -154,7 +161,7 @@ export const caseStudies = [
     name: 'Doctor Dashboard Platform',
     type: 'Configurable real-time dashboard',
     problem: 'Doctors and operations teams needed configurable dashboards instead of static reports and delayed updates.',
-    role: 'Architected drag-and-drop widgets, resize support, 4 widget categories, 9 chart visualizations, and WebSocket updates.',
+    role: 'Architected drag-and-drop widgets, resize support, 4 widget categories, 9 chart visualizations, timeline comparisons, and WebSocket updates.',
     impact: 'Reduced workflow latency from 10-20 seconds to near-instant updates through event-driven state and frontend optimization.',
     stack: ['React Grid Layout', 'WebSockets', 'NestJS', 'MongoDB'],
   },
@@ -212,7 +219,7 @@ export const experience = [
     ],
     impact: [
       'Reduced PDF generation time by 85% using jsPDF, IndexedDB, Redux Toolkit, Web Workers, and Redis-backed caching.',
-      'Reduced translation API usage by 95% using i18next, IndexedDB persistence, page-level caching, and workers.',
+      'Reduced translation API usage by 95% and improved multilingual page loads from 30 seconds to 4 seconds.',
       'Optimized workflows handling 90,000+ healthcare records with virtualization and prefetching strategies.',
       'Developed 50+ configurable healthcare workflows deployed across live hospital environments.',
     ],

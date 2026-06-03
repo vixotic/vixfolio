@@ -1,6 +1,6 @@
 # Vixfolio
 
-Repository for the `vixotic` personal portfolio by Bikram Kumar Jena, built with Vite, React, TypeScript, Tailwind CSS, Framer Motion, Lenis, GSAP, and lucide-react.
+Interactive portfolio for Bikram Kumar Jena (`vixotic`), built with Vite, React, TypeScript, Tailwind CSS, Framer Motion, Lenis, GSAP ScrollTrigger, Three.js, and lucide-react.
 
 ## Local Setup
 
@@ -21,18 +21,27 @@ npm run build
 npm run preview
 ```
 
-## Project Shape
+## Current Shape
 
-- [PLAN.md](/Users/bikramjena/Documents/vixfolio/PLAN.md) keeps the product and interaction plan.
-- [src/data/portfolio.ts](/Users/bikramjena/Documents/vixfolio/src/data/portfolio.ts) stores profile, metrics, projects, and skills.
-- [src/hooks/useLenis.ts](/Users/bikramjena/Documents/vixfolio/src/hooks/useLenis.ts) initializes smooth scrolling with a reduced-motion fallback.
-- [src/App.tsx](/Users/bikramjena/Documents/vixfolio/src/App.tsx) contains the current single-page shell.
+- [PLAN.md](./PLAN.md) stores the product direction, current state, and AI handoff rules.
+- [src/data/portfolio.ts](./src/data/portfolio.ts) stores profile, resume path, social links, metrics, projects, experience, skills, and focus areas.
+- [src/providers/MotionProvider.tsx](./src/providers/MotionProvider.tsx) initializes Lenis and keeps GSAP ScrollTrigger synced.
+- [src/components/InteractiveObject.tsx](./src/components/InteractiveObject.tsx) owns the optimized Three.js artifacts and custom drag/zoom/focus controls.
+- [public/bikram-kumar-jena-resume.pdf](./public/bikram-kumar-jena-resume.pdf) is the downloadable resume asset.
 
-## Next Build Step
+## Development State
 
-Move from the initialized static shell into richer scroll choreography:
+Implemented:
 
-- Add GSAP ScrollTrigger for pinned project sections.
-- Add a short intro loader.
-- Add case-study detail pages or accordions.
-- Add resume download and project media assets.
+- Full single-page portfolio flow: hero, systems narrative, metrics, work journey, experience, skills, focus, and contact.
+- Desktop full-viewport section rhythm with content-led mobile spacing.
+- Intro loader, fixed nav, resume download, custom cursor, three-line geometric cursor trail, section snapping, and smooth scrolling.
+- GSAP-driven hero pin, metric count reveal, horizontal project journey, section reveals, and skill marquee.
+- Two lazy-loaded Three.js artifacts: orbital system object and interactive tech-stack object.
+
+Next work:
+
+- Add project screenshots or short media loops.
+- Add richer case-study detail pages or expandable project details.
+- Run a Lighthouse/accessibility pass after deployment target is chosen.
+- Deploy to Vercel or Netlify and update public portfolio links.

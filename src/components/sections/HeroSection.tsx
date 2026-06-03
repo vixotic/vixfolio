@@ -1,4 +1,4 @@
-import { ArrowUpRight, MapPin } from 'lucide-react'
+import { ArrowUpRight, FileDown, MapPin } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import { profile, socialLinks } from '../../data/portfolio'
@@ -27,7 +27,7 @@ export function HeroSection() {
           trigger: sectionRef.current,
           start: 'top top',
           end: '+=55%',
-          scrub: true,
+          scrub: 0.45,
           pin: true,
           pinSpacing: true,
         },
@@ -41,14 +41,14 @@ export function HeroSection() {
     <section
       id="top"
       ref={sectionRef}
-      className="relative flex min-h-screen items-end overflow-hidden px-5 pb-12 pt-28 md:px-8 md:pb-16"
+      className="relative flex min-h-screen items-end overflow-hidden px-5 pb-12 pt-28 md:h-screen md:min-h-0 md:px-8 md:pb-14"
       data-cursor-zone="trail"
     >
       <Suspense fallback={<div className="absolute right-0 top-24 h-[68vh] w-[48vw]" aria-hidden="true" />}>
         <InteractiveObject
           variant="orbital"
           label="Interactive orbital system object"
-          className="pointer-events-auto absolute right-[-34vw] top-20 h-[40vh] w-[76vw] opacity-25 md:right-[-18vw] md:top-24 md:h-[52vh] md:w-[36vw] md:opacity-[0.52]"
+          className="pointer-events-auto absolute right-[-18vw] top-20 h-[40vh] w-[76vw] opacity-25 md:right-[-5vw] md:top-24 md:h-[52vh] md:w-[32vw] md:opacity-[0.44]"
           accent="#60f2d5"
           secondary="#d9ff61"
         />
@@ -65,7 +65,7 @@ export function HeroSection() {
             {profile.location}
           </div>
           <p className="font-mono text-xs uppercase tracking-[0.32em] text-[#d9ff61]/90">portfolio / {profile.handle}</p>
-          <h1 className="mt-5 max-w-6xl text-balance text-6xl font-semibold leading-[0.88] text-[#f5f1e8] md:text-8xl lg:text-[9.8rem]">
+          <h1 className="mt-5 max-w-6xl text-balance text-6xl font-semibold leading-[0.88] text-[#f5f1e8] md:text-8xl lg:text-[6.8rem] xl:text-[7.6rem]">
             {profile.name}
           </h1>
           <div className="mt-8 grid gap-8 border-t border-[#f5f1e8]/12 pt-8 md:grid-cols-[0.9fr_1.1fr]">
@@ -73,6 +73,16 @@ export function HeroSection() {
             <div className="space-y-6">
               <p className="max-w-3xl text-xl leading-8 text-[#f5f1e8]/75 md:text-2xl md:leading-9">{profile.intro}</p>
               <div className="flex flex-wrap gap-3">
+                <a
+                  className="inline-flex items-center gap-2 border border-[#d9ff61] px-4 py-3 text-sm text-[#d9ff61] transition hover:bg-[#d9ff61] hover:text-[#070807]"
+                  href={profile.resumeHref}
+                  download
+                  data-cursor="link"
+                  data-cursor-label="resume"
+                >
+                  Resume
+                  <FileDown size={16} />
+                </a>
                 {socialLinks.map((link) => (
                   <a
                     key={link.label}

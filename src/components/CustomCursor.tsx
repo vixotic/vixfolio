@@ -19,6 +19,55 @@ function normalizeCursorMode(value: string | undefined, hasTrailZone: boolean): 
   return hasTrailZone ? 'trail' : 'default'
 }
 
+function buildCursorPath(points: TrailPoint[]) {
+  return points.map((point) => `${point.x},${point.y}`).join(' ')
+}
+
+function getOffsetPoint(points: TrailPoint[], index: number, direction: 1 | -1) {
+  const point = points[index]
+  const previous = points[index - 1] ?? point
+  const next = points[index + 1] ?? point
+  const dx = next.x - previous.x || 1
+  const dy = next.y - previous.y || 0
+  const distance = Math.hypot(dx, dy) || 1
+  const offset = 9
+
+  return {
+    x: point.x + (-dy / distance) * offset * direction,
+    y: point.y + (dx / distance) * offset * direction,
+  }
+}
+
+function snapToGrid(value: number) {
+  return Math.round(value / 7) * 7
+}
+
+function buildGeometricPath(points: TrailPoint[], direction: 1 | -1) {
+  if (points.length === 0) {
+    return ''
+  }
+
+  const first = getOffsetPoint(points, 0, direction)
+  const commands = [`M ${snapToGrid(first.x)} ${snapToGrid(first.y)}`]
+
+  for (let index = 1; index < points.length; index += 1) {
+    const previous = getOffsetPoint(points, index - 1, direction)
+    const next = getOffsetPoint(points, index, direction)
+    const dx = next.x - previous.x
+    const dy = next.y - previous.y
+
+    if (Math.abs(dx) > Math.abs(dy)) {
+      commands.push(`L ${snapToGrid(next.x)} ${snapToGrid(previous.y)}`)
+    } else {
+      commands.push(`L ${snapToGrid(previous.x)} ${snapToGrid(next.y)}`)
+    }
+
+    commands.push(`L ${snapToGrid(next.x)} ${snapToGrid(next.y)}`)
+  }
+
+  return commands.join(' ')
+}
+
 export function CustomCursor() {
   const { reducedMotion } = useMotionPreferences()
   const [coarsePointer, setCoarsePointer] = useState(() => {
@@ -73,8 +122,13 @@ export function CustomCursor() {
     const addTrailPoint = (clientX: number, clientY: number) => {
       const id = trailId.current + 1
       trailId.current = id
+      const point = {
+        id,
+        x: clientX,
+        y: clientY,
+      } satisfies TrailPoint
 
-      setTrail((points) => [...points, { id, x: clientX, y: clientY }].slice(-12))
+      setTrail((points) => [...points, point].slice(-16))
 
       const timeout = window.setTimeout(() => {
         setTrail((points) => points.filter((point) => point.id !== id))
@@ -96,7 +150,7 @@ export function CustomCursor() {
       setMode(nextMode)
       setLabel(cursorTarget?.dataset.cursorLabel ?? '')
 
-      if ((nextMode === 'trail' || trailZone) && performance.now() - lastTrailAt.current > 70) {
+      if ((nextMode === 'trail' || trailZone) && performance.now() - lastTrailAt.current > 62) {
         lastTrailAt.current = performance.now()
         addTrailPoint(event.clientX, event.clientY)
       }
@@ -124,26 +178,14 @@ export function CustomCursor() {
 
   return (
     <>
-      <AnimatePresence>
-        {trail.map((point) => (
-          <motion.span
-            key={point.id}
-            className="cursor-trail-node"
-            initial={{ opacity: 0.08 }}
-            animate={{ opacity: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.44, ease: 'easeOut' }}
-            style={{ left: point.x, top: point.y }}
-          />
-        ))}
-      </AnimatePresence>
-
       <motion.svg
         aria-hidden="true"
         className="cursor-trail-line"
         animate={{ opacity: mode === 'trail' && trail.length > 1 ? 1 : 0 }}
       >
-        <polyline points={trail.map((point) => `${point.x},${point.y}`).join(' ')} />
+        <path className="cursor-trail-line__edge cursor-trail-line__edge--top" d={buildGeometricPath(trail, 1)} />
+        <polyline className="cursor-trail-line__center" points={buildCursorPath(trail)} />
+        <path className="cursor-trail-line__edge cursor-trail-line__edge--bottom" d={buildGeometricPath(trail, -1)} />
       </motion.svg>
 
       <motion.div

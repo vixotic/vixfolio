@@ -27,7 +27,7 @@ export function MetricsSection() {
             trigger: counter,
             start: 'top 82%',
             end: 'bottom 45%',
-            scrub: 0.8,
+            scrub: 0.45,
           },
           onUpdate: () => {
             counter.textContent = `${Math.round(counterState.value)}${suffix}`
@@ -52,7 +52,10 @@ export function MetricsSection() {
   }, [reducedMotion])
 
   return (
-    <section ref={sectionRef} className="border-y border-[#f5f1e8]/10 bg-[#f5f1e8]/[0.03] px-5 md:px-8">
+    <section
+      ref={sectionRef}
+      className="border-y border-[#f5f1e8]/10 bg-[#f5f1e8]/[0.03] px-5 md:flex md:h-screen md:min-h-0 md:items-center md:px-8"
+    >
       <div className="mx-auto grid max-w-7xl gap-px py-0 md:grid-cols-4">
         {metrics.map((metric) => (
           <article key={metric.label} data-metric-card className="border-[#f5f1e8]/10 py-9 md:border-l md:px-6">

@@ -39,14 +39,18 @@ export function SkillsSection() {
   }, [reducedMotion])
 
   return (
-    <section id="skills" ref={sectionRef} className="overflow-hidden border-y border-[#f5f1e8]/10 py-20 md:py-28">
+    <section
+      id="skills"
+      ref={sectionRef}
+      className="flex flex-col justify-center overflow-hidden border-y border-[#f5f1e8]/10 py-20 md:h-screen md:min-h-0 md:py-16"
+    >
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <p className="font-mono text-sm uppercase tracking-[0.2em] text-[#60f2d5]">Tech arsenal</p>
-        <h2 className="mt-4 max-w-4xl text-4xl font-semibold leading-tight md:text-6xl">
+        <h2 className="mt-4 max-w-4xl text-4xl font-semibold leading-tight md:text-5xl">
           Tools I use to ship production systems, not just polished mockups.
         </h2>
       </div>
-      <div className="mt-14 space-y-4">
+      <div className="mt-10 space-y-3">
         {skillGroups.map((group, index) => (
           <div key={group.label} className="marquee-row">
             <div

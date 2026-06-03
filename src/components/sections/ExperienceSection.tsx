@@ -30,7 +30,11 @@ export function ExperienceSection() {
   }, [reducedMotion])
 
   return (
-    <section id="experience" ref={sectionRef} className="border-y border-[#f5f1e8]/10 bg-[#11120f] px-5 py-24 md:px-8 md:py-32">
+    <section
+      id="experience"
+      ref={sectionRef}
+      className="border-y border-[#f5f1e8]/10 bg-[#11120f] px-5 py-24 md:flex md:h-screen md:min-h-0 md:items-center md:px-8 md:py-16"
+    >
       <div className="mx-auto max-w-7xl">
         <p className="font-mono text-sm uppercase tracking-[0.2em] text-[#ff8f62]">Experience</p>
         <div className="mt-10 space-y-8">

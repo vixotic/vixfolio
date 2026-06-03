@@ -63,13 +63,13 @@ type ControlApi = {
 }
 
 const techNodes: TechNode[] = [
-  { label: 'React', color: '#60f2d5', lane: 'frontend' },
-  { label: 'TypeScript', color: '#4f8cff', lane: 'frontend' },
-  { label: 'NestJS', color: '#ff8f62', lane: 'backend' },
-  { label: 'MongoDB', color: '#d9ff61', lane: 'data' },
-  { label: 'Redis', color: '#ff5f7e', lane: 'data' },
-  { label: 'Docker', color: '#78a6ff', lane: 'ops' },
-  { label: 'LLMs', color: '#f5f1e8', lane: 'ai' },
+  { label: 'Taste', color: '#60f2d5', lane: 'frontend' },
+  { label: 'Logic', color: '#4f8cff', lane: 'frontend' },
+  { label: 'Games', color: '#ff8f62', lane: 'backend' },
+  { label: 'Books', color: '#d9ff61', lane: 'data' },
+  { label: 'Paint', color: '#ff5f7e', lane: 'data' },
+  { label: 'Systems', color: '#78a6ff', lane: 'ops' },
+  { label: 'Models', color: '#f5f1e8', lane: 'ai' },
 ]
 
 function createLabelSprite(label: string, color: string) {
@@ -475,7 +475,7 @@ export function InteractiveObject({
     }
   }, [accent, label, reducedMotion, secondary, variant])
 
-  const focusLabel = activeFocus === null ? 'stack' : techNodes[activeFocus]?.label
+  const focusLabel = activeFocus === null ? 'inputs' : techNodes[activeFocus]?.label
 
   return (
     <div
@@ -484,11 +484,11 @@ export function InteractiveObject({
       role="img"
       aria-label={label}
       data-cursor="invert"
-      data-cursor-label={variant === 'tech-stack' ? `focus ${focusLabel}` : 'drag / zoom'}
+      data-cursor-label={variant === 'tech-stack' ? `read ${focusLabel}` : 'drag / zoom'}
       data-lenis-prevent
     >
       {variant === 'tech-stack' && (
-        <div className="interactive-object__controls" aria-label="Technology stack object controls">
+        <div className="interactive-object__controls" aria-label="Abstract input object controls">
           <div className="interactive-object__focus-row">
             {techNodes.map((node, index) => (
               <button

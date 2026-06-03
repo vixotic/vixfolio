@@ -9,6 +9,13 @@ type TrailPoint = {
   y: number
 }
 
+type TrailSegment = {
+  id: string
+  from: TrailPoint
+  to: TrailPoint
+  progress: number
+}
+
 const cursorModes = new Set<CursorMode>(['default', 'link', 'project', 'trail', 'invert', 'hidden'])
 
 function normalizeCursorMode(value: string | undefined, hasTrailZone: boolean): CursorMode {
@@ -21,6 +28,19 @@ function normalizeCursorMode(value: string | undefined, hasTrailZone: boolean): 
 
 function buildCursorPath(points: TrailPoint[]) {
   return points.map((point) => `${point.x},${point.y}`).join(' ')
+}
+
+function buildTrailSegments(points: TrailPoint[]) {
+  if (points.length < 2) {
+    return [] satisfies TrailSegment[]
+  }
+
+  return points.slice(1).map((point, index) => ({
+    id: `${points[index].id}-${point.id}`,
+    from: points[index],
+    to: point,
+    progress: (index + 1) / (points.length - 1),
+  }))
 }
 
 function getOffsetPoint(points: TrailPoint[], index: number, direction: 1 | -1) {
@@ -38,31 +58,40 @@ function getOffsetPoint(points: TrailPoint[], index: number, direction: 1 | -1) 
   }
 }
 
-function snapToGrid(value: number) {
-  return Math.round(value / 7) * 7
+function formatPoint(value: number) {
+  return Number(value.toFixed(1))
 }
 
-function buildGeometricPath(points: TrailPoint[], direction: 1 | -1) {
+function buildAngularPath(points: TrailPoint[], direction: 1 | -1) {
   if (points.length === 0) {
     return ''
   }
 
   const first = getOffsetPoint(points, 0, direction)
-  const commands = [`M ${snapToGrid(first.x)} ${snapToGrid(first.y)}`]
+  const commands = [`M ${formatPoint(first.x)} ${formatPoint(first.y)}`]
 
   for (let index = 1; index < points.length; index += 1) {
     const previous = getOffsetPoint(points, index - 1, direction)
     const next = getOffsetPoint(points, index, direction)
     const dx = next.x - previous.x
     const dy = next.y - previous.y
+    const distance = Math.hypot(dx, dy)
 
-    if (Math.abs(dx) > Math.abs(dy)) {
-      commands.push(`L ${snapToGrid(next.x)} ${snapToGrid(previous.y)}`)
-    } else {
-      commands.push(`L ${snapToGrid(previous.x)} ${snapToGrid(next.y)}`)
+    if (distance < 5) {
+      commands.push(`L ${formatPoint(next.x)} ${formatPoint(next.y)}`)
+      continue
     }
 
-    commands.push(`L ${snapToGrid(next.x)} ${snapToGrid(next.y)}`)
+    const bend = Math.min(18, distance * 0.22) * direction
+    const xSign = Math.sign(dx) || direction
+    const ySign = Math.sign(dy) || -direction
+    const joint = {
+      x: previous.x + dx * 0.56 + ySign * bend,
+      y: previous.y + dy * 0.44 - xSign * bend,
+    }
+
+    commands.push(`L ${formatPoint(joint.x)} ${formatPoint(joint.y)}`)
+    commands.push(`L ${formatPoint(next.x)} ${formatPoint(next.y)}`)
   }
 
   return commands.join(' ')
@@ -176,6 +205,8 @@ export function CustomCursor() {
     return null
   }
 
+  const trailSegments = buildTrailSegments(trail)
+
   return (
     <>
       <motion.svg
@@ -183,9 +214,23 @@ export function CustomCursor() {
         className="cursor-trail-line"
         animate={{ opacity: mode === 'trail' && trail.length > 1 ? 1 : 0 }}
       >
-        <path className="cursor-trail-line__edge cursor-trail-line__edge--top" d={buildGeometricPath(trail, 1)} />
-        <polyline className="cursor-trail-line__center" points={buildCursorPath(trail)} />
-        <path className="cursor-trail-line__edge cursor-trail-line__edge--bottom" d={buildGeometricPath(trail, -1)} />
+        <path className="cursor-trail-line__edge cursor-trail-line__edge--top" d={buildAngularPath(trail, 1)} />
+        <polyline className="cursor-trail-line__center-glow" points={buildCursorPath(trail)} />
+        {trailSegments.map((segment) => (
+          <line
+            key={segment.id}
+            className="cursor-trail-line__center-segment"
+            x1={segment.from.x}
+            y1={segment.from.y}
+            x2={segment.to.x}
+            y2={segment.to.y}
+            style={{
+              opacity: 0.18 + segment.progress * 0.74,
+              strokeWidth: 0.45 + segment.progress * 1.7,
+            }}
+          />
+        ))}
+        <path className="cursor-trail-line__edge cursor-trail-line__edge--bottom" d={buildAngularPath(trail, -1)} />
       </motion.svg>
 
       <motion.div

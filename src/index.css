@@ -70,6 +70,37 @@ html.lenis-active body {
   mix-blend-mode: overlay;
 }
 
+.loader-caret {
+  animation: loader-caret-blink 0.9s steps(2, start) infinite;
+}
+
+.loader-typewriter {
+  display: inline-block;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  animation: loader-typewriter 1.08s steps(38, end) 0.12s forwards;
+}
+
+@keyframes loader-typewriter {
+  to {
+    max-width: 38ch;
+  }
+}
+
+@keyframes loader-caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+
 .has-custom-cursor,
 .has-custom-cursor * {
   cursor: none !important;
@@ -178,33 +209,38 @@ html.lenis-active body {
 }
 
 .cursor-trail-line path,
-.cursor-trail-line polyline {
+.cursor-trail-line polyline,
+.cursor-trail-line line {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
 
-.cursor-trail-line__center {
+.cursor-trail-line__center-glow {
   stroke: #60f2d5;
-  stroke-width: 1.35;
-  opacity: 0.9;
-  filter: drop-shadow(0 0 9px rgba(96, 242, 213, 0.52));
+  stroke-width: 3.2;
+  opacity: 0.14;
+  filter: drop-shadow(0 0 10px rgba(96, 242, 213, 0.38));
+}
+
+.cursor-trail-line__center-segment {
+  stroke: #60f2d5;
+  filter: drop-shadow(0 0 7px rgba(96, 242, 213, 0.42));
 }
 
 .cursor-trail-line__edge {
-  stroke-width: 0.58;
-  opacity: 0.64;
-  stroke-dasharray: 10 7 2 7;
-  filter: drop-shadow(0 0 6px rgba(245, 241, 232, 0.28));
+  stroke-width: 0.72;
+  opacity: 0.5;
+  filter: drop-shadow(0 0 5px rgba(96, 242, 213, 0.18));
 }
 
 .cursor-trail-line__edge--top {
-  stroke: #d9ff61;
+  stroke: rgba(245, 241, 232, 0.54);
 }
 
 .cursor-trail-line__edge--bottom {
-  stroke: #ff8f62;
+  stroke: rgba(245, 241, 232, 0.34);
 }
 
 .interactive-object {

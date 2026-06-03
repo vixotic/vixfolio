@@ -251,19 +251,23 @@ export const skillGroups = [
 
 export const currentFocus = [
   {
-    label: 'BookCompass',
-    detail: 'Turning reader behavior, context, and abandonment patterns into an explainable recommendation engine.',
+    label: 'Recommendation instincts',
+    detail:
+      'I spend spare cycles experimenting with recommendation models: taste, context, ranking, and the small signals that make a suggestion feel personal.',
   },
   {
-    label: 'Go backend architecture',
-    detail: 'Building stronger mental models for concurrent services, clean APIs, and production backend design.',
+    label: 'Problem rituals',
+    detail:
+      'I keep returning to LeetCode because problem solving clears the head. It sharpens pattern recognition without needing a product brief.',
   },
   {
-    label: 'LeetCode consistency',
-    detail: 'Keeping algorithmic problem solving sharp alongside production feature delivery.',
+    label: 'Playable sketches',
+    detail:
+      'Pixel-art experiments and Godot games keep interaction design physical: timing, feedback, constraints, and the feel of tiny systems.',
   },
   {
-    label: 'Portfolio evolution',
-    detail: 'Using vixotic as a living frontend lab for interaction, motion, and content clarity.',
+    label: 'Art, books, philosophy',
+    detail:
+      'Painting gives me composition. Thousands of books, novels, manga, and fanfiction give me worlds, motives, and philosophical edges to think with.',
   },
 ]
